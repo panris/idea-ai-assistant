@@ -1,0 +1,83 @@
+<idea-plugin>
+    <id>com.company.ai.assistant</id>
+    <name>AI Code Assistant</name>
+    <vendor email="support@company.com" url="https://www.company.com">Your Company</vendor>
+
+    <description><![CDATA[
+    <h1>AI Code Assistant - 智能代码审查助手</h1>
+    <p>基于AI的代码审查和优化助手，帮助开发者提升代码质量。</p>
+
+    <h2>核心功能</h2>
+    <ul>
+        <li><b>智能代码审查</b>: 选中代码右键即可获得AI审查建议</li>
+        <li><b>性能优化</b>: 自动检测性能问题并给出优化方案</li>
+        <li><b>安全检测</b>: 识别常见安全漏洞（SQL注入、XSS等）</li>
+        <li><b>规范检查</b>: 基于企业编码规范进行代码审查</li>
+        <li><b>代码重构</b>: AI自动生成优化后的代码</li>
+    </ul>
+
+    <h2>使用方法</h2>
+    <ol>
+        <li>在编辑器中选中需要审查的代码</li>
+        <li>右键选择 "AI Code Review" 或使用快捷键 Alt+Shift+A</li>
+        <li>等待AI分析并查看建议</li>
+        <li>可选择应用AI建议的代码修改</li>
+    </ol>
+
+    <h2>配置</h2>
+    <p>在 Settings > Tools > AI Code Assistant 中配置：</p>
+    <ul>
+        <li>API Key</li>
+        <li>代理设置</li>
+        <li>自定义提示词</li>
+        <li>企业编码规范</li>
+    </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>Version 1.0.0</h3>
+    <ul>
+        <li>初始版本发布</li>
+        <li>支持代码审查功能</li>
+        <li>支持OpenAI API集成</li>
+        <li>支持自定义配置</li>
+    </ul>
+    ]]></change-notes>
+
+    <!-- Product and plugin compatibility requirements -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Settings page -->
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.company.ai.settings.AIAssistantConfigurable"
+            id="com.company.ai.settings.AIAssistantConfigurable"
+            displayName="AI Code Assistant"/>
+
+        <!-- Application service for settings -->
+        <applicationService
+            serviceImplementation="com.company.ai.settings.AIAssistantSettings"/>
+    </extensions>
+
+    <actions>
+        <!-- Add action to editor popup menu -->
+        <action id="com.company.ai.AIRunnerAction"
+                class="com.company.ai.actions.AIRunnerAction"
+                text="AI Code Review"
+                description="Use AI to review selected code"
+                icon="AllIcons.Actions.Lightning">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="alt shift A"/>
+        </action>
+
+        <!-- Add action to main menu -->
+        <action id="com.company.ai.AIRunnerAction.MainMenu"
+                class="com.company.ai.actions.AIRunnerAction"
+                text="AI Code Review"
+                description="Use AI to review selected code">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
